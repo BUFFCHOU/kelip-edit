@@ -1,0 +1,13 @@
+interface:
+  display_name: 口播剪辑与素材采集
+  short_description: 从多来源素材提炼台词、匹配中文译文与竖屏镜头，处理真人原声
+  default_prompt: 使用 $kelip-edit 先审阅素材，再给出纯口播稿和逐句镜头表。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

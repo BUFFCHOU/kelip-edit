@@ -2,6 +2,14 @@
 
 [简体中文](README.md) | **English**
 
+## BUFFCHOU v1.0.0 · Footage-first editing
+
+Extends [skJack's original](https://github.com/skJack/kelip-edit). Review source footage before drafting, match narration to shots and carry Chinese translations and credits into the edit. [Changes](CHANGELOG.md) · [Workflow](SKILL.md) · [Examples](references/material-first.md) (Chinese).
+
+Use Python 3.10+. Collection and portrait previews require FFmpeg and ffprobe. For optional voice processing run `python -m pip install -r requirements-voice.txt`. Source review, translation and final rendering involve external tools or editorial work.
+
+## Original approach and statistics
+
 A skill for Claude Code (it also works with Codex) for editing talking-head and explainer videos.
 
 Frameworks like Remotion and HyperFrames let an AI write code that renders animations, charts and title cards, so producing visuals is no longer the hard part. The hard part is that the AI doesn't know **when to cut** or **what to cut to**. Without rules, it cuts on every sentence — 30 to 40 cuts a minute — and the result feels like flipping through slides.
@@ -24,11 +32,11 @@ A few things the statistics show:
 ## Install
 
 ```bash
-git clone https://github.com/skJack/kelip-edit.git ~/.claude/skills/kelip-edit
+git clone https://github.com/BUFFCHOU/kelip-edit.git ~/.claude/skills/kelip-edit
 # Codex: clone into ~/.codex/skills/kelip-edit
 ```
 
-The scripts only use the Python 3 standard library. You need to bring your own word-level timestamps (e.g. faster-whisper with `word_timestamps=True`). The skill's own documentation is written in Chinese.
+The original timing scripts only use the Python standard library. You need to bring your own word-level timestamps (e.g. faster-whisper with `word_timestamps=True`). The skill's own documentation is written in Chinese.
 
 ## How to use
 
@@ -68,7 +76,7 @@ python3 $S/check_plan.py plan.resolved.json
 
 ## Good to know
 
-- **All labels are model-generated**; see the end of `SKILL.md` for how far to trust them. The three creators are all Chinese knowledge / tech channels, so other genres may behave differently.
+- **All labels are model-generated**; see the end of `references/upstream.md` for how far to trust them. The three creators are all Chinese knowledge / tech channels, so other genres may behave differently.
 - **The repo contains no video, frames or full transcripts of the three creators** — only aggregate statistics and rules. The raw labelling data is not published.
 - The three creators are named only as subjects of the analysis. This project is not affiliated with them and has not been endorsed by them.
 - Be careful when quoting other people's footage: playing whole clips, showing large frames back to back or screenshot walls can get a video throttled for "copying others' material" (the author's own episode was throttled for exactly this). When talking about someone else's video, prefer redrawing it by hand.

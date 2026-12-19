@@ -2,6 +2,16 @@
 
 **简体中文** | [English](README.en.md)
 
+## BUFFCHOU v1.0.0 · 素材先行的中文口播剪辑
+
+基于 [skJack 原版](https://github.com/skJack/kelip-edit) 扩展。先看素材，再写台词，录后对齐并制作竖屏画面。保留原剪辑参数和作者署名。
+
+- [更新说明](CHANGELOG.md) · [新版入口](SKILL.md) · [镜头表、翻译与竖屏构图示例](references/material-first.md)
+- Python 3.10+。采集和竖屏预演需要 FFmpeg、ffprobe。真人原声 B 版另执行 `python -m pip install -r requirements-voice.txt`。
+- 可直接说“先找产品演示和独立测评，给我逐句镜头表和纯口播稿”或“保留原声语速，用 B 版处理这条口播”。
+
+## 原版方法与统计
+
 一个给 Claude Code（也能给 Codex 用）的口播剪辑 skill。
 
 Remotion、HyperFrames 这类框架让 AI 写代码就能做动画、图表、字卡，画面本身已经不难了。难的是 AI 不知道**什么时候该剪**、**该剪成什么**：什么规则都不给，它会每句话都切一刀，每分钟三四十刀，剪出来像一页一页翻的 PPT。
@@ -24,11 +34,11 @@ Remotion、HyperFrames 这类框架让 AI 写代码就能做动画、图表、�
 ## 安装
 
 ```bash
-git clone https://github.com/skJack/kelip-edit.git ~/.claude/skills/kelip-edit
+git clone https://github.com/BUFFCHOU/kelip-edit.git ~/.claude/skills/kelip-edit
 # Codex：克隆到 ~/.codex/skills/kelip-edit
 ```
 
-脚本只用 Python 3 标准库。逐字时间要自己准备（比如 faster-whisper 的 `word_timestamps=True`）。
+原版时间计算脚本只用 Python 标准库。逐字时间要自己准备（比如 faster-whisper 的 `word_timestamps=True`）。
 
 ## 怎么用
 
@@ -68,7 +78,7 @@ python3 $S/check_plan.py plan.resolved.json
 
 ## 要知道的几件事
 
-- **全部是模型标注**，可信度见 `SKILL.md` 末尾；三位都是中文知识 / 科技区，别的类型的视频不一定适用。
+- **全部是模型标注**，可信度见 `references/upstream.md` 末尾；三位都是中文知识 / 科技区，别的类型的视频不一定适用。
 - **仓库里没有三位作者的任何视频、画面或完整逐字稿**，只有统计出来的数字和规则。标注用的原始数据不公开。
 - 文中写到的三位作者只是分析对象，本项目和他们没有任何关系，也没有得到他们的认可或背书。
 - 引用别人的画面要克制：整段播放、大图连放、截图墙容易被平台判「复制他人素材」限流（作者自己的一期就因此被限流过）。讲别人的片子优先手绘重画。

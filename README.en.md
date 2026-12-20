@@ -2,9 +2,9 @@
 
 [简体中文](README.md) | **English**
 
-## BUFFCHOU v1.1.0 · Footage-first editing
+## BUFFCHOU v1.2.0 · Footage-first editing
 
-The [Chinese narration guide](references/narration.md) covers story structure, spoken phrasing and checking the final script against the footage.
+The [Chinese narration guide](references/narration.md) covers five opening templates in priority order, story structure, spoken phrasing and checking the final script against the footage.
 
 Extends [skJack's original](https://github.com/skJack/kelip-edit). Review source footage before drafting, match narration to shots and carry Chinese translations and credits into the edit. [Changes](CHANGELOG.md) · [Workflow](SKILL.md) · [Examples](references/material-first.md) (Chinese).
 

@@ -2,9 +2,9 @@
 
 **简体中文** | [English](README.en.md)
 
-## BUFFCHOU v1.1.0 · 素材先行的中文口播剪辑
+## BUFFCHOU v1.2.0 · 素材先行的中文口播剪辑
 
-新增[中文口播写作与试读](references/narration.md)，把故事编排、口语改写和逐句核对放在审片与交稿之间。
+新增[中文口播写作与试读](references/narration.md)，按人物、结果、动机、情绪评价、玩法的优先级选择开头，再编排故事、试读并核对镜头。
 
 基于 [skJack 原版](https://github.com/skJack/kelip-edit) 扩展。先看素材，再写台词，录后对齐并制作竖屏画面。保留原剪辑参数和作者署名。
 

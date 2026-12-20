@@ -37,9 +37,21 @@ with tempfile.TemporaryDirectory() as d:
     e = dict(id="test", t=0, end=1, asset=dict(need=dict(role="context",tags=["sample"])))
     choose(dict(events=[e]),m,notes,base)
     assert e["asset"]["visual"]["zh"] == "测试"
-    notes[sha][0]["rights"] = "unknown"
+    assert e["asset"]["attribution"]["usage"] == "documented"
+    shot.update(role="demo", match="exact", rights="unknown", basis="", evidence="Visible UI",
+                original="Cat on Chair", name_only=True, zh="椅子上有猫")
+    assert export(cards,base) == 1
+    shot.update(zh="", line="Cat on Chair 是一款猫咪番茄钟。")
+    assert export(cards,base) == 0
+    notes = json.loads((base/"notes.json").read_text())
+    e["asset"]["need"]["role"]="demo"
+    log=choose(dict(events=[e]),m,notes,base)
+    assert log[0]["action"]=="ready" and log[0]["attribution"]["usage"]=="editorial_review"
+    assert e["asset"]["visual"]["original"]=="Cat on Chair"
+    assert e["asset"]["attribution"]["rights"]=="unknown"
+    notes[sha][0]["rights"]="denied"
     choose(dict(events=[e]),m,notes,base)
-    assert "visual" not in e["asset"] and "src" not in e["asset"]
+    assert all(k not in e["asset"] for k in ("visual","src","attribution"))
     for mode in ("crop","blur"):
         out = base / (mode+".mp4")
         run(sys.executable,str(S/"portrait.py"),str(movie),str(out),"--mode",mode,

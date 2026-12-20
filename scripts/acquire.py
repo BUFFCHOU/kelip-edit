@@ -36,7 +36,7 @@ def run(cfg,pages,events,root,worker,hosts):
         ranked={}
         for p in pages:
             if p['source'] not in n.get('from',[]):continue
-            if n['role']!='context' and p['kind']!='official':continue
+            if n['role']!='context' and p['kind'] not in ('official','owned','report'):continue
             for u in p.get('discovered',[]):
                 if u in retained:continue
                 path=unquote(urlsplit(u).path).casefold()

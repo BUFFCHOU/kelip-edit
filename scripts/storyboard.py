@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-FIELDS = "source author date url caption rights basis tags in out keyframe detail evidence original zh foreign layout focus line history".split()
+FIELDS = "source author date url caption rights basis tags in out keyframe detail evidence original zh foreign name_only layout focus line history".split()
 LAYOUTS = {"full", "crop", "split", "blur", "web", "detail"}
 ROLES = {"proof", "demo", "context", "host", "graphic"}
 
@@ -50,7 +50,10 @@ def problems(record, shot):
         missing.append("evidence")
     if shot.get("layout") not in LAYOUTS:
         missing.append("layout")
-    if shot.get("foreign") is not False:
+    if shot.get("name_only") is True:
+        if not str(shot.get("original") or "").strip() or shot.get("zh") not in ("", None, shot.get("original")):
+            missing.append("proper_name")
+    elif shot.get("foreign") is not False:
         if shot.get("foreign") is not True or not all(shot.get(k, "").strip() for k in ("original", "zh")):
             missing.append("translation")
     if record["duration"]:
@@ -59,8 +62,6 @@ def problems(record, shot):
                 missing.append("range")
         except (ValueError, TypeError, KeyError):
             missing.append("range")
-    if shot.get("rights") not in ("owned", "open", "licensed") or not shot.get("basis", "").strip():
-        missing.append("rights")
     return missing
 
 

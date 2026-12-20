@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-## BUFFCHOU v1.5.0 · Footage-first editing
+## BUFFCHOU v1.6.0 · Footage-first editing
 
 The [Chinese narration guide](references/narration.md) covers five opening templates in priority order, three narrative sequences, eight optional angles for closing insights, spoken phrasing and checking the final script against the footage.
 
@@ -81,7 +81,7 @@ python3 $S/check_plan.py plan.resolved.json
 - **All labels are model-generated**; see the end of `references/upstream.md` for how far to trust them. The three creators are all Chinese knowledge / tech channels, so other genres may behave differently.
 - **The repo contains no video, frames or full transcripts of the three creators** — only aggregate statistics and rules. The raw labelling data is not published.
 - The three creators are named only as subjects of the analysis. This project is not affiliated with them and has not been endorsed by them.
-- Be careful when quoting other people's footage: playing whole clips, showing large frames back to back or screenshot walls can get a video throttled for "copying others' material" (the author's own episode was throttled for exactly this). When talking about someone else's video, prefer redrawing it by hand.
+- Select real footage for clarity and relevance. Keep original names and attribution. Flag uncertain permissions separately from editorial selection.
 - The `kelip` preset is the author's own channel default (小Lin说's pacing + a small round host window most of the time); swap in your own channel's habits.
 
 ## Author

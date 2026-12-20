@@ -5,11 +5,11 @@ description: 中文真人口播、AI 创业案例和知识短视频的剪辑与�
 
 # 口播与素材工作流
 
-先查项目现有文件。保留原片、原声和用户已确认的稿件。按用户要求决定交付层次。只找素材时直接执行采集和审片；已要求成片时接着渲染和验收。默认中文、9:16，短案例可先按 60–90 秒预排，服从实录时长。
+账号起步阶段，以视频效果为第一原则。先看观众能否看清真实产品、听懂玩法、相信讲述，再看画面节奏和美感。以本入口和 references/material-first.md 为准。先查项目现有文件。保留原片、原声和用户已确认的稿件。按用户要求决定交付层次。只找素材时直接执行采集和审片；已要求成片时接着渲染和验收。默认中文、9:16，短案例可先按 60–90 秒预排，服从实录时长。
 
 ## 先看画面，再定稿
 
-新选题先读 [素材先行与竖屏构图](references/material-first.md)。先广搜原始素材、看连续片段、提炼信息，再编排台词并针对缺口补采。先用 scripts/storyboard.py 建目录，录前交付纯稿和逐句画面表。关键外文贴近原文翻译，所有引用标注出处。按主体、动作和信息量选择全屏或组合构图，用 scripts/portrait.py 预演裁切或模糊填充。小窗按需出现。原稿锁定后服从实录。
+新选题先读 [素材先行与竖屏构图](references/material-first.md)。先广搜原始素材、看连续片段、提炼信息，再编排台词并针对缺口补采。先用 scripts/storyboard.py 建目录，录前交付纯稿和逐句画面表。产品、人名、品牌等专名保留原文，仅翻译解释性外文，所有引用标注出处。按主体、动作和信息量选择全屏或组合构图，用 scripts/portrait.py 预演裁切或模糊填充。小窗按需出现。原稿锁定后服从实录。
 
 ## 写稿与改稿
 
@@ -44,7 +44,7 @@ description: 中文真人口播、AI 创业案例和知识短视频的剪辑与�
 {"id":"price","kind":"official","url":"https://nordpolgruss.de/agb"}]}
 ~~~
 
-运行 python "$S/collect.py" sources.json media 。hosts 限定 HTTPS 主机，明确列出可信 CDN。id 唯一。仅取正文和发现链接时省略 auto、include。只下载匹配项用 include；auto 开启后优先关键词、视频与示例，再补齐其他候选。bundles 只扫描同源公开脚本里的链接，不运行脚本。直链加 direct 为 true。每轮最多 16 来源、20 个媒体，每件默认 30 MiB。按 manifest.json 的 errors、discovered 和失败项补搜，更新完整配置重跑，另存旧清单。失败不等于无素材。动态页面用可用浏览器合法截图或录制，仍不可得时改用自绘或主播。不得把网址清单当已下载文件。
+运行 python "$S/collect.py" sources.json media 。hosts 限定 HTTPS 主机，明确列出可信 CDN。id 唯一。仅取正文和发现链接时省略 auto、include。只下载匹配项用 include；auto 开启后优先关键词、视频与示例，再补齐其他候选。bundles 只扫描同源公开脚本里的链接，不运行脚本。直链加 direct 为 true。每轮最多 16 来源、20 个媒体，每件默认 30 MiB。按 manifest.json 的 errors、discovered 和失败项补搜，更新完整配置重跑，另存旧清单。失败不等于无素材。动态页面用可用浏览器合法截图或录制，仍不可得时先找商店截图、创始人实录和第三方测评，再按缺口定向补采。不得把网址清单当已下载文件。
 
 ## 审片与绑定
 
@@ -56,17 +56,17 @@ description: 中文真人口播、AI 创业案例和知识短视频的剪辑与�
 {"role":"proof","tags":["定价","单条"],"evidence":{"price":["19,90"]},"fallback":"graphic"}
 ~~~
 
-审片后写 notes.json，实际键为清单完整 SHA256，各区间独立记录。例如：
+优先由 storyboard.py 导出 notes.json。手填时同样记录原帖、角标、审核状态和依据。实际键为清单完整 SHA256，各区间独立记录。例如：
 
 ~~~json
 {"完整哈希":[{"source":"home","tags":["圣诞老人","翻书"],"seen":true,"match":"exact","in":2,"out":6,"rights":"unknown","basis":""}]}
 ~~~
 
-source 必须属于媒体的 sources。kind 可取 official、owned、report、stock。自有素材也要核实来源。rights 仅在有依据时写 owned、licensed 或 open，basis 写具体授权依据和署名条件。公开可见不自动授予使用权。
+source 必须属于媒体的 sources。kind 可取 official、owned、report、stock。创始人原帖、产品商店、第三方实测、公开访谈均可采集审片，按真实来源归类。来源、内容核实、使用状态分别记录。rights 为 owned、licensed、open 时写明 basis，未确认就填 unknown。后者照常参与采集、审片、选镜和成片，标记 editorial_review，列入交付复核清单，不冒充已获授权。明确禁止使用的镜头标 denied 或 restricted 并另选。
 
-运行 python "$S/select_media.py" plan.resolved.json media notes.json 。逐项看 media/asset-audit.json。标签全部匹配才候选；事实和演示要求精确匹配且来自官方或自有。排除未审、授权不清、时长不足、低分辨率和哈希异常。合格项按匹配度、来源、方向、清晰度和重复使用排序。检查相邻镜头连续性，横屏界面优先完整展示或放大局部。
+运行 python "$S/select_media.py" plan.resolved.json media notes.json 。逐项看 media/asset-audit.json。标签全部匹配才候选。事实和演示要求 exact，来源可为官方、自有、采访或独立测评，事实仍需核实证据。按动作吻合度、真实操作、清晰度、构图和连续性选镜。授权未知不扣分，不因这一项触发重画。未审、时长不足、低分辨率和哈希异常仍排除。
 
-只用 media/plan.bound.json 交给渲染器，src 相对 media，offset 单位秒。ready 才能引用文件。host 回主播，graphic 自绘，verify_or_cut 先核实或剪除再重算。禁止退回未审核文件。按 references/implement.md 接入渲染器。检查成片字幕安全区、同步、来源、归因、音量和缺帧。交付时分开报告发现链接、下载、已看、可发布、缺口及替代方案。
+只用 media/plan.bound.json 交给渲染器，src 相对 media，offset 单位秒。ready 表示剪辑就绪，按原片渲染并显示来源角标。授权状态看 asset.attribution，不能把 ready 当作授权结论。host 回主播，graphic 自绘，verify_or_cut 先核实或剪除再重算。禁止退回未审核文件。按 references/implement.md 接入渲染器。检查成片字幕安全区、同步、来源、归因、音量和缺帧。交付时分开报告发现链接、下载、已看、已选用、待复核引用、缺口及替代方案。
 
 ## 自有演示导入
 
@@ -81,6 +81,6 @@ source 必须属于媒体的 sources。kind 可取 official、owned、report、s
 {"role":"demo","tags":["圣诞老人","翻书"],"from":["home","local-0"],"search":["beispiel","sample","demo"],"motion":true,"exclude":["片尾"],"fallback":"host"}
 ~~~
 2. 在 sources.json 顶层设置 budget（每轮最多 20 次远端媒体尝试）、alternatives（每个目标 1–3 个不同候选）。定向来源默认省略 auto 和 include，避免补入无关镜头。运行 python "$S/collect.py" sources.json media --plan plan.resolved.json 。先为各句轮流取一个候选，再取备选，失败尝试下一条。检查 shot-search.json 的命中、下载和缺口，manifest.json 的错误、来源及 reused。项目内同地址重复运行会检查哈希后复用文件，需重新抓取时换新输出目录。
-3. 完成首轮审片和绑定。若缺口来自授权、重复、时长或画面不符，补充关键词或换一手来源，在同一配置保留已有来源，设 refill 为 true，改用 --plan media/plan.bound.json 再跑采集。保留本轮仍能发现且校验通过的旧文件，只给未绑定的目标找不同文件。补审新文件后用原始 resolved 计划重算。每轮先归档前一轮清单、绑定和审计。原页失效时对照归档，不能默认旧文件仍可用。事实不足先补证据。找不到合适镜头就保留主播，不循环盲搜。
+3. 完成首轮审片和绑定。若缺口来自明确禁用、重复、时长或画面不符，补充关键词或换一手来源，在同一配置保留已有来源，设 refill 为 true，改用 --plan media/plan.bound.json 再跑采集。保留本轮仍能发现且校验通过的旧文件，只给未绑定的目标找不同文件。补审新文件后用原始 resolved 计划重算。每轮先归档前一轮清单、绑定和审计。原页失效时对照归档，不能默认旧文件仍可用。事实不足先补证据。找不到合适镜头就保留主播，不循环盲搜。
 4. notes 的 type 按实际填 ad、recording、documentary 或 unknown。声称真实操作或真实用户时给 need 设 authentic 为 true，再人工核对当事人和动作。需连续展示同次操作时在 need 和 notes 填完全相同的 scene 标识。motion 要求视频，exclude 拒绝任一标签。按审过的确切入点提供多个互不重叠区间，脚本不会擅自移动入点。
-5. 选择器先处理可用文件少、标签更具体的事件，再兼顾相邻镜头连续性和自录优先。默认同一文件不得重复使用重叠时间段，静图只用一次。确有对比、回放意图才为该事件设 allow_repeat 为 true。不同编码的近似镜头仍须人工去重。纯本地回归测试运行 python "$S/test_selection.py"。
+5. 选择器先处理可用文件少、标签更具体的事件，再兼顾相邻镜头连续性和操作可见性。默认同一文件不得重复使用重叠时间段，静图只用一次。确有对比、回放意图才为该事件设 allow_repeat 为 true。不同编码的近似镜头仍须人工去重。纯本地回归测试运行 python "$S/test_selection.py"。

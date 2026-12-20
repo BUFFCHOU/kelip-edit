@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-## BUFFCHOU v1.3.0 · Footage-first editing
+## BUFFCHOU v1.4.0 · Footage-first editing
 
 The [Chinese narration guide](references/narration.md) covers five opening templates in priority order, three narrative sequences, spoken phrasing and checking the final script against the footage.
 
